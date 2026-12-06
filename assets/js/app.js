@@ -353,8 +353,8 @@
 
     // 라벨
     ctx.fillStyle = "#4f3cc9";
-    ctx.font = "700 26px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
-    ctx.fillText(r.name + " · " + s.name, 72, 232);
+    ctx.font = "700 30px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+    ctx.fillText(r.name + " · " + s.name, 72, 234);
     ctx.fillStyle = "#6d6775";
     ctx.font = "500 24px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
     ctx.fillText(tn.name + " · " + (state.channel === "kakao" ? "카톡·문자" : "이메일"), 72, 272);
