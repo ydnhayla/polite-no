@@ -436,12 +436,15 @@
         try {
           var file = new File([blob], "거절멘트.png", { type: "image/png" });
           if (nav.canShare && nav.canShare({ files: [file] })) {
-            nav.share({ files: [file], text: m.text, url: url }).catch(function () {});
+            nav.share({ files: [file], text: m.text, url: url }).catch(function () { fallbackCopy(); });
             return;
           }
         } catch (e) { /* 파일 공유 미지원 — 글자 공유로 */ }
-        nav.share({ title: "거절의 품격", text: payload, url: url }).catch(function () {});
+        nav.share({ title: "거절의 품격", text: payload, url: url }).catch(function () { fallbackCopy(); });
       }, "image/png");
+      function fallbackCopy() {
+        copyText(payload, null, "공유가 막혀 문구를 복사했어요. 붙여넣기 해 주세요.");
+      }
     } catch (e) {
       copyText(payload, null, "공유 문구를 복사했어요. 스레드·카톡에 붙여넣으세요.");
     }
