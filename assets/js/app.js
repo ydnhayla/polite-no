@@ -42,8 +42,12 @@
       if (state.channel === "kakao") {
         body = greet + "\n\n" + core + "\n\n" + close;
       } else {
-        body = subject + "\n\n" + greet + "\n\n" + core + "\n\n" + close +
-          (state.sender.trim() ? "\n\n감사합니다.\n" + state.sender.trim() + " 드림" : "\n\n감사합니다.");
+        body = subject + "\n\n" + greet + "\n\n" + core + "\n\n" + close;
+        if (casual) {
+          if (state.sender.trim()) body += "\n\n— " + state.sender.trim();
+        } else {
+          body += state.sender.trim() ? "\n\n감사합니다.\n" + state.sender.trim() + " 드림" : "\n\n감사합니다.";
+        }
       }
       out.push({ label: v[0], subject: subject, text: body, core: core });
     }
