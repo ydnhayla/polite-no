@@ -95,7 +95,7 @@ svg { width: 18px; height: 18px; flex: none; vertical-align: -.18em; }
     radial-gradient(560px 300px at 12% 18%, rgba(79, 60, 201, .14), transparent 70%),
     radial-gradient(520px 280px at 88% 2%, rgba(217, 85, 58, .11), transparent 70%);
 }
-.hero-inner { position: relative; max-width: 820px; }
+.hero-inner { position: relative; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
@@ -207,18 +207,21 @@ svg { width: 18px; height: 18px; flex: none; vertical-align: -.18em; }
 
 /* ── share card ───────────────────────── */
 .share-wrap {
-  margin-top: 18px; display: grid; gap: 16px; align-items: start;
+  margin-top: 18px; display: grid; gap: 18px; align-items: start;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 18px; box-shadow: var(--shadow);
+  padding: 20px; box-shadow: var(--shadow);
 }
-@media (min-width: 860px) { .share-wrap { grid-template-columns: 300px 1fr; } }
+@media (min-width: 860px) { .share-wrap { grid-template-columns: 320px 1fr; } }
 .card-preview {
-  width: 100%; max-width: 300px; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden;
+  width: 100%; max-width: 320px; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden;
   border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(29, 26, 36, .1); background: var(--surface-2);
 }
 .card-preview canvas { display: block; width: 100%; height: 100%; }
 .share-body h3 { margin: 0 0 4px; font-size: 16.5px; letter-spacing: -.01em; }
 .share-body p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.share-facts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 7px; }
+.share-facts li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--ink-soft); }
+.share-facts svg { width: 15px; height: 15px; color: var(--ok); margin-top: 3px; }
 .share-body .actions { margin-top: 6px; }
 .share-body .btn { font-size: 14px; padding: 10px 15px; border-radius: 11px; }
 

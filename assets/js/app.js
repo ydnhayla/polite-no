@@ -373,7 +373,7 @@
       if (lines.length * fontSize * lineHeight <= 760 || fontSize <= 30) break;
       fontSize -= 2;
     }
-    var startY = boxY + 96;
+    var startY = boxY + Math.max(100, (880 - lines.length * fontSize * lineHeight) / 2 + fontSize * 0.86);
     for (var i = 0; i < lines.length; i++) {
       ctx.fillText(lines[i], boxX + 54, startY + i * fontSize * lineHeight);
     }
@@ -412,6 +412,34 @@
       toast("이미지로 저장했어요. 스레드·카톡에 올려 보세요.");
     } catch (e) {
       toast("이미지 저장이 막혔어요. 화면을 길게 눌러 저장해 주세요.");
+    }
+  }
+
+  function shareCard() {
+    if (!state.messages.length) return;
+    var m = state.messages[state.cardIndex];
+    var url = location.origin + location.pathname + "?r=" + state.recipient + "&s=" + state.situation +
+      "&t=" + state.tone + "&c=" + state.channel + "#tool";
+    var payload = m.text + "\n\n— 거절의 품격\n" + url;
+    if (!navigator.share) {
+      copyText(payload, null, "공유 문구를 복사했어요. 스레드·카톡에 붙여넣으세요.");
+      return;
+    }
+    var canvas = $("#card-canvas");
+    try {
+      canvas.toBlob(function (blob) {
+        var nav = navigator;
+        try {
+          var file = new File([blob], "거절멘트.png", { type: "image/png" });
+          if (nav.canShare && nav.canShare({ files: [file] })) {
+            nav.share({ files: [file], text: m.text, url: url }).catch(function () {});
+            return;
+          }
+        } catch (e) { /* 파일 공유 미지원 — 글자 공유로 */ }
+        nav.share({ title: "거절의 품격", text: payload, url: url }).catch(function () {});
+      }, "image/png");
+    } catch (e) {
+      copyText(payload, null, "공유 문구를 복사했어요. 스레드·카톡에 붙여넣으세요.");
     }
   }
 
@@ -457,6 +485,8 @@
     if (save) save.addEventListener("click", downloadCard);
     var cpy = $("#copy-card");
     if (cpy) cpy.addEventListener("click", copyCardText);
+    var shareBtn = $("#share-card");
+    if (shareBtn) shareBtn.addEventListener("click", shareCard);
 
     syncChannelNote();
 
